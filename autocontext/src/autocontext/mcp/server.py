@@ -1,16 +1,20 @@
-"""autocontext MCP server -- exposes scenario, knowledge, and run tools via stdio."""
+"""autocontext MCP server -- exposes scenario, knowledge, and run tools via stdio or HTTP."""
 
 from __future__ import annotations
 
 import json
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 from autocontext.config import load_settings
 from autocontext.mcp import tools
 from autocontext.mcp.sandbox import SandboxManager
 
-mcp = FastMCP("autocontext")
+# ---------------------------------------------------------------------------
+# Global MCPServer instance (single source of truth for all tools)
+# ---------------------------------------------------------------------------
+
+mcp = MCPServer("autocontext")
 _ctx: tools.MtsToolContext | None = None
 _sandbox_mgr: SandboxManager | None = None
 _solve_mgr: object | None = None
@@ -785,6 +789,10 @@ def autocontext_evidence_artifact(
     return tools.get_evidence_artifact(_get_ctx(), scenario_name, artifact_id, excerpt_lines)
 
 
-def run_server() -> None:
-    """Synchronous entry point for the MCP server."""
-    mcp.run(transport="stdio")
+def run_server(transport: str = "stdio") -> None:
+    """Synchronous entry point for the MCP server.
+
+    Args:
+        transport: "stdio" (default), "sse", or "streamable-http".
+    """
+    mcp.run(transport=transport)

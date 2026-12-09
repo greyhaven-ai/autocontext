@@ -195,6 +195,14 @@ def create_app(
     application.include_router(notebook_router)
     application.include_router(openclaw_router)
     application.include_router(monitor_router)
+    # Mount MCP HTTP server at /mcp (StreamableHTTP transport)
+    # Properly manages the session-manager lifecycle via lifespan.
+    try:
+        from autocontext.mcp import server_fastapi_mount
+
+        server_fastapi_mount.mount_mcp_on_fastapi(application)
+    except Exception:
+        logger.warning("failed to mount MCP HTTP server", exc_info=True)
     app_settings = load_settings()
     application.state.app_settings = app_settings
     store = SQLiteStore(app_settings.db_path)

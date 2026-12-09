@@ -615,30 +615,30 @@ class TestJobLifecycleIntegration:
 
 _has_mcp = True
 try:
-    from mcp.server.fastmcp import FastMCP  # noqa: F401
+    from mcp.server.mcpserver import MCPServer  # noqa: F401
 except ImportError:
     _has_mcp = False
 
 
 @pytest.mark.skipif(not _has_mcp, reason="mcp package not installed")
 class TestMCPServerWrappers:
-    def test_mts_trigger_distillation_exists(self) -> None:
+    def test_autocontext_trigger_distillation_exists(self) -> None:
         """Verify the MCP wrapper for trigger_distillation is registered."""
         from autocontext.mcp import server
 
-        assert hasattr(server, "mts_trigger_distillation")
+        assert hasattr(server, "autocontext_trigger_distillation")
 
-    def test_mts_update_distill_job_exists(self) -> None:
+    def test_autocontext_update_distill_job_exists(self) -> None:
         """Verify the MCP wrapper for update_distill_job is registered."""
         from autocontext.mcp import server
 
-        assert hasattr(server, "mts_update_distill_job")
+        assert hasattr(server, "autocontext_update_distill_job")
 
-    def test_mts_get_distill_job_exists(self) -> None:
+    def test_autocontext_get_distill_job_exists(self) -> None:
         """Verify the MCP wrapper for get_distill_job is registered."""
         from autocontext.mcp import server
 
-        assert hasattr(server, "mts_get_distill_job")
+        assert hasattr(server, "autocontext_get_distill_job")
 
 
 # ---------------------------------------------------------------------------

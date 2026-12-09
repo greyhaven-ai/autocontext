@@ -78,7 +78,7 @@ def _policy_payload(artifact_id: str) -> dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------
-# MCP tool: mts_evaluate_strategy
+# MCP tool: autocontext_evaluate_strategy
 # ---------------------------------------------------------------------------
 
 
@@ -119,7 +119,7 @@ class TestEvaluateStrategy:
 
 
 # ---------------------------------------------------------------------------
-# MCP tool: mts_validate_strategy_against_harness
+# MCP tool: autocontext_validate_strategy_against_harness
 # ---------------------------------------------------------------------------
 
 
@@ -217,7 +217,7 @@ class TestValidateStrategyOp:
 
 
 # ---------------------------------------------------------------------------
-# MCP tool: mts_publish_artifact
+# MCP tool: autocontext_publish_artifact
 # ---------------------------------------------------------------------------
 
 
@@ -409,7 +409,7 @@ class TestPublishArtifact:
 
 
 # ---------------------------------------------------------------------------
-# MCP tool: mts_fetch_artifact
+# MCP tool: autocontext_fetch_artifact
 # ---------------------------------------------------------------------------
 
 
@@ -490,7 +490,7 @@ class TestFetchArtifact:
 
 
 # ---------------------------------------------------------------------------
-# MCP tool: mts_list_artifacts
+# MCP tool: autocontext_list_artifacts
 # ---------------------------------------------------------------------------
 
 
@@ -576,7 +576,7 @@ class TestListArtifacts:
 
 
 # ---------------------------------------------------------------------------
-# MCP tool: mts_distill_status
+# MCP tool: autocontext_distill_status
 # ---------------------------------------------------------------------------
 
 
@@ -602,7 +602,7 @@ class TestDistillStatus:
 
 
 # ---------------------------------------------------------------------------
-# MCP tool: mts_capabilities
+# MCP tool: autocontext_capabilities
 # ---------------------------------------------------------------------------
 
 
@@ -643,31 +643,31 @@ class TestMCPServerWrappers:
 
     def test_evaluate_strategy_tool_exists(self) -> None:
         from autocontext.mcp import server
-        assert hasattr(server, "mts_evaluate_strategy")
+        assert hasattr(server, "autocontext_evaluate_strategy")
 
     def test_validate_strategy_tool_exists(self) -> None:
         from autocontext.mcp import server
-        assert hasattr(server, "mts_validate_strategy_against_harness")
+        assert hasattr(server, "autocontext_validate_strategy_against_harness")
 
     def test_publish_artifact_tool_exists(self) -> None:
         from autocontext.mcp import server
-        assert hasattr(server, "mts_publish_artifact")
+        assert hasattr(server, "autocontext_publish_artifact")
 
     def test_fetch_artifact_tool_exists(self) -> None:
         from autocontext.mcp import server
-        assert hasattr(server, "mts_fetch_artifact")
+        assert hasattr(server, "autocontext_fetch_artifact")
 
     def test_list_artifacts_tool_exists(self) -> None:
         from autocontext.mcp import server
-        assert hasattr(server, "mts_list_artifacts")
+        assert hasattr(server, "autocontext_list_artifacts")
 
     def test_distill_status_tool_exists(self) -> None:
         from autocontext.mcp import server
-        assert hasattr(server, "mts_distill_status")
+        assert hasattr(server, "autocontext_distill_status")
 
     def test_capabilities_tool_exists(self) -> None:
         from autocontext.mcp import server
-        assert hasattr(server, "mts_capabilities")
+        assert hasattr(server, "autocontext_capabilities")
 
 
 # ---------------------------------------------------------------------------

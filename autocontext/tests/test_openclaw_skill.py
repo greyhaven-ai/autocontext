@@ -215,7 +215,7 @@ class TestModels:
                 name="grid_ctf", display_name="Grid CTF",
                 scenario_type="parametric", description="Flags", strategy_interface="{}",
             )],
-            mcp_tools=["mts_list_scenarios"],
+            mcp_tools=["autocontext_list_scenarios"],
         )
         data = json.loads(m.model_dump_json())
         restored = SkillManifest.model_validate(data)
@@ -257,7 +257,7 @@ class TestSkillManifest:
         with patch(_REG, reg):
             m = MtsSkillWrapper(_ctx()).manifest()
         assert len(m.mcp_tools) > 0
-        assert "mts_list_scenarios" in m.mcp_tools
+        assert "autocontext_list_scenarios" in m.mcp_tools
 
     def test_manifest_game_has_strategy_interface(self, reg: dict[str, Any]) -> None:
         with patch(_REG, reg):
